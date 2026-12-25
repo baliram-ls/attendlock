@@ -83,7 +83,7 @@ fun RequiredAndGoalCards(
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
                     ),
-                    color = if (stats.requiredConsecutive > 0) StatusAbsent else Color.White
+                    color = if (stats.requiredConsecutive > 0) StatusAbsent else MaterialTheme.colorScheme.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -172,7 +172,7 @@ fun SafeBunkBanner(
                     Icon(
                         imageVector = Icons.Default.Hotel,
                         contentDescription = null,
-                        tint = Color(0xFFFBBF24),
+                        tint = StatusBunked,
                         modifier = Modifier.size(16.dp)
                     )
                 }
@@ -181,7 +181,7 @@ fun SafeBunkBanner(
                     Text(
                         text = "Safe Bunks Available",
                         style = MaterialTheme.typography.titleSmall,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
@@ -202,7 +202,7 @@ fun SafeBunkBanner(
                     text = "$safeBunks",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (safeBunks > 0) Color(0xFFFBBF24) else Color(0xFFF87171)
+                    color = if (safeBunks > 0) StatusBunked else StatusAbsent
                 )
             }
         }

@@ -123,7 +123,7 @@ fun SubjectsScreen(
                         Text(
                             text = "Subjects",
                             style = MaterialTheme.typography.headlineMedium,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
@@ -210,7 +210,7 @@ fun SubjectsScreen(
                             Text(
                                 text = if (subjects.isEmpty()) "No Subjects Added Yet" else "No matching subjects found",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = Color.White,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Spacer(modifier = Modifier.height(4.dp))
@@ -332,11 +332,12 @@ fun SubjectDetailCard(
     onQuickMark: (AttendanceStatus) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val subjectColor = remember(subject.colorHex) {
+    val fallbackSubjectColor = AttendBluePrimary
+    val subjectColor = remember(subject.colorHex, fallbackSubjectColor) {
         try {
             Color(android.graphics.Color.parseColor(subject.colorHex))
         } catch (e: Exception) {
-            AttendBluePrimary
+            fallbackSubjectColor
         }
     }
 
@@ -380,7 +381,7 @@ fun SubjectDetailCard(
                             Text(
                                 text = subject.name,
                                 style = MaterialTheme.typography.titleMedium,
-                                color = Color.White,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.Bold
                             )
                             if (subject.code.isNotBlank()) {
@@ -472,7 +473,7 @@ fun SubjectDetailCard(
                     .height(6.dp)
                     .clip(RoundedCornerShape(3.dp)),
                 color = if (isAboveTarget) StatusPresent else StatusAbsent,
-                trackColor = Color(0xFF334155),
+                trackColor = MaterialTheme.colorScheme.outlineVariant,
                 strokeCap = StrokeCap.Round
             )
 

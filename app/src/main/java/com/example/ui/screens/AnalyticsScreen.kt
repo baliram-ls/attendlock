@@ -79,7 +79,7 @@ fun AnalyticsScreen(
                     Text(
                         text = "Attendance Analytics",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
@@ -170,7 +170,7 @@ fun AnalyticsScreen(
                     Text(
                         text = "Subject Performance Comparison",
                         style = MaterialTheme.typography.titleMedium,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(top = 8.dp)
                     )
@@ -214,7 +214,7 @@ fun MetricHighlightCard(
                 Text(text = title, style = MaterialTheme.typography.labelSmall, color = TextMuted)
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = value, style = MaterialTheme.typography.titleMedium, color = Color.White, fontWeight = FontWeight.Bold)
+            Text(text = value, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -251,7 +251,7 @@ fun SubjectHighlightCard(
             Text(
                 text = subjectName,
                 style = MaterialTheme.typography.titleSmall,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
             )
@@ -276,11 +276,12 @@ fun SubjectComparisonBarItem(
     val percentage = stat.percentage
     val isAbove = percentage >= target
 
-    val color = remember(subject.colorHex) {
+    val fallbackSubjectColor = AttendBluePrimary
+    val color = remember(subject.colorHex, fallbackSubjectColor) {
         try {
             Color(android.graphics.Color.parseColor(subject.colorHex))
         } catch (e: Exception) {
-            AttendBluePrimary
+            fallbackSubjectColor
         }
     }
 
@@ -312,7 +313,7 @@ fun SubjectComparisonBarItem(
                     Text(
                         text = subject.name,
                         style = MaterialTheme.typography.titleSmall,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -335,7 +336,7 @@ fun SubjectComparisonBarItem(
                     .height(6.dp)
                     .clip(RoundedCornerShape(3.dp)),
                 color = if (isAbove) StatusPresent else StatusAbsent,
-                trackColor = Color(0xFF334155),
+                trackColor = MaterialTheme.colorScheme.outlineVariant,
                 strokeCap = StrokeCap.Round
             )
 

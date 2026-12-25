@@ -59,6 +59,13 @@ fun AttendanceDonutChartCard(
         animationSpec = tween(1000),
         label = "donutAnim"
     )
+    val emptyTrackColor = MaterialTheme.colorScheme.outlineVariant
+    val statusSlices = listOf(
+        pPresent to StatusPresent,
+        pAbsent to StatusAbsent,
+        pBunked to StatusBunked,
+        pCancelled to StatusCancelled
+    )
 
     Box(
         modifier = modifier
@@ -73,7 +80,7 @@ fun AttendanceDonutChartCard(
             Text(
                 text = "Attendance Unit Breakdown",
                 style = MaterialTheme.typography.titleMedium,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
@@ -102,7 +109,7 @@ fun AttendanceDonutChartCard(
 
                         if (total == 0) {
                             drawArc(
-                                color = Color(0xFF334155),
+                                color = emptyTrackColor,
                                 startAngle = 0f,
                                 sweepAngle = 360f,
                                 useCenter = false,
@@ -113,14 +120,7 @@ fun AttendanceDonutChartCard(
                         } else {
                             var currentAngle = -90f
 
-                            val slices = listOf(
-                                pPresent to StatusPresent,
-                                pAbsent to StatusAbsent,
-                                pBunked to StatusBunked,
-                                pCancelled to StatusCancelled
-                            )
-
-                            slices.forEach { (pct, color) ->
+                            statusSlices.forEach { (pct, color) ->
                                 val sweep = (pct * 360f * animFactor).coerceAtLeast(0f)
                                 if (sweep > 0.5f) {
                                     drawArc(
@@ -147,7 +147,7 @@ fun AttendanceDonutChartCard(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 22.sp
                             ),
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = "$total Total",
@@ -217,7 +217,7 @@ fun DonutLegendItem(
         Text(
             text = "$count ($percent%)",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = Color.White
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }

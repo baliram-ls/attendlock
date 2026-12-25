@@ -115,7 +115,7 @@ fun ScanTimetableDialog(
                         Text(
                             text = "AI Timetable OCR",
                             style = MaterialTheme.typography.titleLarge,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -167,7 +167,7 @@ fun ScanTimetableDialog(
                                 Text(
                                     text = "Select Timetable Photo",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
@@ -212,7 +212,7 @@ fun ScanTimetableDialog(
                                 Text(
                                     text = "Extracting Timetable with Gemini...",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
@@ -299,7 +299,7 @@ fun ScanTimetableDialog(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(12.dp))
-                                        .background(if (isChecked) DarkSurfaceElevated else Color(0xFF0F172A))
+                                        .background(if (isChecked) DarkSurfaceElevated else DarkSurface)
                                         .border(
                                             1.dp,
                                             if (isChecked) AttendBluePrimary.copy(alpha = 0.5f) else DarkCardBorder,
@@ -331,7 +331,7 @@ fun ScanTimetableDialog(
                                             Text(
                                                 text = item.subjectName,
                                                 style = MaterialTheme.typography.titleSmall,
-                                                color = Color.White,
+                                                color = MaterialTheme.colorScheme.onSurface,
                                                 fontWeight = FontWeight.Bold
                                             )
                                             Text(
