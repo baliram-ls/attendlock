@@ -120,7 +120,7 @@ fun AddEditSubjectDialog(
                     Text(
                         text = if (initialSubject == null) "Add New Subject" else "Edit Subject",
                         style = MaterialTheme.typography.titleLarge,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
                     IconButton(onClick = onDismiss) {
@@ -221,7 +221,7 @@ fun AddEditSubjectDialog(
                     colors = SliderDefaults.colors(
                         thumbColor = AttendBluePrimary,
                         activeTrackColor = AttendBluePrimary,
-                        inactiveTrackColor = Color(0xFF334155)
+                        inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant
                     ),
                     modifier = Modifier.testTag("target_slider")
                 )
@@ -413,7 +413,7 @@ fun AddEditTimetableEntryDialog(
                     Text(
                         text = if (initialEntry == null) "Add Class to Schedule" else "Edit Timetable Class",
                         style = MaterialTheme.typography.titleLarge,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
                     IconButton(onClick = onDismiss) {
@@ -505,7 +505,7 @@ fun AddEditTimetableEntryDialog(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSelected) AttendBluePrimary else Color(0xFF1E293B))
+                                .background(if (isSelected) AttendBluePrimary else DarkSurfaceElevated)
                                 .clickable { selectedDay = dayInt }
                                 .padding(vertical = 8.dp),
                             contentAlignment = Alignment.Center
@@ -543,7 +543,7 @@ fun AddEditTimetableEntryDialog(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.AccessTime, contentDescription = null, tint = AttendBluePrimary, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(startTime, style = MaterialTheme.typography.titleMedium, color = Color.White, fontWeight = FontWeight.SemiBold)
+                                Text(startTime, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -564,7 +564,7 @@ fun AddEditTimetableEntryDialog(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.AccessTime, contentDescription = null, tint = AttendBluePrimary, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(endTime, style = MaterialTheme.typography.titleMedium, color = Color.White, fontWeight = FontWeight.SemiBold)
+                                Text(endTime, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -702,7 +702,7 @@ fun TimePickerModal(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Select Time", color = Color.White) },
+        title = { Text("Select Time", color = MaterialTheme.colorScheme.onSurface) },
         text = {
             TimePicker(state = timePickerState)
         },
@@ -777,7 +777,7 @@ fun ConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title, color = Color.White, fontWeight = FontWeight.Bold) },
+        title = { Text(title, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold) },
         text = { Text(message, color = TextSecondary) },
         confirmButton = {
             Button(

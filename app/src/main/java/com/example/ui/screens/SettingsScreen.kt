@@ -157,7 +157,7 @@ fun SettingsScreen(
                     Text(
                         text = "Settings",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
@@ -206,7 +206,7 @@ fun SettingsScreen(
                                 Text(
                                     text = studentProfile?.studentName?.ifBlank { "Student Profile" } ?: "Student Profile",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
@@ -226,7 +226,7 @@ fun SettingsScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = DarkSurfaceElevated),
                             shape = RoundedCornerShape(10.dp)
                         ) {
-                            Text("Edit", color = Color.White, style = MaterialTheme.typography.labelSmall)
+                            Text("Edit", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelSmall)
                         }
                     }
                 }
@@ -254,7 +254,7 @@ fun SettingsScreen(
                         colors = SliderDefaults.colors(
                             thumbColor = AttendBluePrimary,
                             activeTrackColor = AttendBluePrimary,
-                            inactiveTrackColor = Color(0xFF334155)
+                            inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant
                         ),
                         modifier = Modifier.testTag("settings_target_slider")
                     )
@@ -528,7 +528,7 @@ fun SettingsScreen(
                     Text(
                         text = "Made with ❤️ by Baliram",
                         style = MaterialTheme.typography.titleMedium,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
 
@@ -563,7 +563,7 @@ fun SettingsScreen(
             // Legal & About
             item {
                 SettingsSectionContainer(title = "About & Legal", icon = Icons.Default.Info) {
-                    Text("AttendMate v1.0.0", style = MaterialTheme.typography.titleSmall, color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("AttendMate v1.0.0", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
                     Text("Built for college students with Jetpack Compose & Room", style = MaterialTheme.typography.bodySmall, color = TextMuted)
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -615,7 +615,7 @@ fun SettingsScreen(
                 showRestoreJsonDialog = false
                 restoreError = null
             },
-            title = { Text("Restore from JSON", color = Color.White, fontWeight = FontWeight.Bold) },
+            title = { Text("Restore from JSON", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold) },
             text = {
                 Column {
                     Text("Paste your exported AttendMate JSON backup string below:", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
@@ -691,7 +691,7 @@ fun SettingsScreen(
     if (showPrivacyDialog) {
         AlertDialog(
             onDismissRequest = { showPrivacyDialog = false },
-            title = { Text("Privacy Policy", color = Color.White) },
+            title = { Text("Privacy Policy", color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Text(
                     "AttendMate is an offline-first college attendance app. All your attendance logs, timetable entries, and personal notes are stored strictly locally on your device in a secure SQLite Room database.\n\nNo data is sold, tracked, or sent to third-party advertising servers.",
@@ -709,7 +709,7 @@ fun SettingsScreen(
     if (showTermsDialog) {
         AlertDialog(
             onDismissRequest = { showTermsDialog = false },
-            title = { Text("Terms of Service", color = Color.White) },
+            title = { Text("Terms of Service", color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Text(
                     "AttendMate is provided free of charge for students to track classes and academic targets. Projections and safe bunk estimates are calculated strictly mathematically based on your entered parameters.",
@@ -727,7 +727,7 @@ fun SettingsScreen(
     if (showLicenseDialog) {
         AlertDialog(
             onDismissRequest = { showLicenseDialog = false },
-            title = { Text("Open Source Licenses", color = Color.White) },
+            title = { Text("Open Source Licenses", color = MaterialTheme.colorScheme.onSurface) },
             text = {
                 Text(
                     "AttendMate utilizes open source libraries including AndroidX Jetpack, Compose, Room, Kotlin Coroutines, Retrofit, OkHttp, and Material Design 3 licensed under Apache 2.0.",
@@ -769,7 +769,7 @@ fun SettingsSectionContainer(
                     Icon(imageVector = icon, contentDescription = null, tint = AttendBluePrimary, modifier = Modifier.size(16.dp))
                 }
                 Spacer(modifier = Modifier.width(10.dp))
-                Text(text = title, style = MaterialTheme.typography.titleMedium, color = Color.White, fontWeight = FontWeight.Bold)
+                Text(text = title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
             }
             Spacer(modifier = Modifier.height(14.dp))
             content()
@@ -819,7 +819,7 @@ fun EditProfileModal(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Edit Student Profile", color = Color.White, fontWeight = FontWeight.Bold) },
+        title = { Text("Edit Student Profile", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(

@@ -137,7 +137,7 @@ fun HomeScreen(
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Bold
                             ),
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
@@ -157,7 +157,7 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.Default.CalendarMonth,
                                 contentDescription = "Pick Date",
-                                tint = Color.White,
+                                tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -174,7 +174,7 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.Default.Settings,
                                 contentDescription = "Settings",
-                                tint = Color.White,
+                                tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -272,7 +272,7 @@ fun HomeScreen(
                             Text(
                                 text = "No Classes Scheduled",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = Color.White,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Spacer(modifier = Modifier.height(4.dp))
@@ -289,7 +289,7 @@ fun HomeScreen(
                             ) {
                                 Text(
                                     text = "+ Schedule a Class",
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp)
@@ -374,11 +374,12 @@ fun ClassAttendanceItemCard(
     val currentStatus = record?.status
 
     val subjectColorHex = subject?.colorHex ?: "#3B82F6"
-    val subjectColor = remember(subjectColorHex) {
+    val fallbackSubjectColor = AttendBluePrimary
+    val subjectColor = remember(subjectColorHex, fallbackSubjectColor) {
         try {
             Color(android.graphics.Color.parseColor(subjectColorHex))
         } catch (e: Exception) {
-            AttendBluePrimary
+            fallbackSubjectColor
         }
     }
 

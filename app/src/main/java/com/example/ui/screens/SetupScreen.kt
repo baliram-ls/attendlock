@@ -104,7 +104,7 @@ fun SetupScreen(
             Text(
                 text = "Welcome to AttendMate",
                 style = MaterialTheme.typography.headlineLarge,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Bold
             )
 
@@ -221,7 +221,7 @@ fun SetupScreen(
                 colors = SliderDefaults.colors(
                     thumbColor = AttendBluePrimary,
                     activeTrackColor = AttendBluePrimary,
-                    inactiveTrackColor = Color(0xFF334155)
+                    inactiveTrackColor = MaterialTheme.colorScheme.outlineVariant
                 )
             )
 

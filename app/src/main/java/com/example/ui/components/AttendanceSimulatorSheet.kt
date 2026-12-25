@@ -83,11 +83,12 @@ fun AttendanceSimulatorSheet(
         AttendanceCalculator.simulateAttendance(currentStats, hypoAttended, hypoMissed)
     }
 
-    val subjectColor = remember(subject.colorHex) {
+    val fallbackSubjectColor = AttendBluePrimary
+    val subjectColor = remember(subject.colorHex, fallbackSubjectColor) {
         try {
             Color(android.graphics.Color.parseColor(subject.colorHex))
         } catch (e: Exception) {
-            AttendBluePrimary
+            fallbackSubjectColor
         }
     }
 
@@ -130,7 +131,7 @@ fun AttendanceSimulatorSheet(
                         Text(
                             text = "Attendance Simulator",
                             style = MaterialTheme.typography.titleLarge,
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Bold
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -316,7 +317,7 @@ private fun StatsSection(
                     .height(6.dp)
                     .clip(RoundedCornerShape(3.dp)),
                 color = statusColor,
-                trackColor = Color(0xFF334155),
+                trackColor = MaterialTheme.colorScheme.outlineVariant,
                 strokeCap = androidx.compose.ui.graphics.StrokeCap.Round
             )
         }

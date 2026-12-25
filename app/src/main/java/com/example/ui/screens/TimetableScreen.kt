@@ -113,7 +113,7 @@ fun TimetableScreen(
                     Text(
                         text = "Timetable",
                         style = MaterialTheme.typography.headlineMedium,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
@@ -195,7 +195,7 @@ fun TimetableScreen(
                                 if (classCountForDay > 0) {
                                     Text(
                                         text = "$classCountForDay",
-                                        color = if (isSelected) Color.White else TextMuted,
+                                        color = if (isSelected) AttendBluePrimary else TextMuted,
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
                                     )
                                 }
@@ -243,7 +243,7 @@ fun TimetableScreen(
                                 Text(
                                     text = "No Classes on ${days.find { it.first == selectedDay }?.second ?: "this day"}",
                                     style = MaterialTheme.typography.titleMedium,
-                                    color = Color.White,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
@@ -270,11 +270,12 @@ fun TimetableScreen(
                     items(dayEntries, key = { it.id }) { entry ->
                         val subject = subjects.find { it.id == entry.subjectId }
                         val subjectColorHex = subject?.colorHex ?: "#3B82F6"
-                        val subjectColor = remember(subjectColorHex) {
+                        val fallbackSubjectColor = AttendBluePrimary
+                        val subjectColor = remember(subjectColorHex, fallbackSubjectColor) {
                             try {
                                 Color(android.graphics.Color.parseColor(subjectColorHex))
                             } catch (e: Exception) {
-                                AttendBluePrimary
+                                fallbackSubjectColor
                             }
                         }
 
@@ -310,7 +311,7 @@ fun TimetableScreen(
                                             Text(
                                                 text = entry.subjectName,
                                                 style = MaterialTheme.typography.titleMedium,
-                                                color = Color.White,
+                                                color = MaterialTheme.colorScheme.onSurface,
                                                 fontWeight = FontWeight.Bold
                                             )
                                             if (entry.subjectCode.isNotBlank()) {
@@ -341,7 +342,7 @@ fun TimetableScreen(
                                                 Text(
                                                     text = "${entry.startTime} - ${entry.endTime}",
                                                     style = MaterialTheme.typography.bodySmall,
-                                                    color = Color(0xFF93C5FD),
+                                                    color = AttendBluePrimary,
                                                     fontWeight = FontWeight.Medium
                                                 )
                                             }

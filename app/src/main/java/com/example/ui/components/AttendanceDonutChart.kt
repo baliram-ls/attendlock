@@ -73,7 +73,7 @@ fun AttendanceDonutChartCard(
             Text(
                 text = "Attendance Unit Breakdown",
                 style = MaterialTheme.typography.titleMedium,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
@@ -102,7 +102,7 @@ fun AttendanceDonutChartCard(
 
                         if (total == 0) {
                             drawArc(
-                                color = Color(0xFF334155),
+                                color = MaterialTheme.colorScheme.outlineVariant,
                                 startAngle = 0f,
                                 sweepAngle = 360f,
                                 useCenter = false,
@@ -147,7 +147,7 @@ fun AttendanceDonutChartCard(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 22.sp
                             ),
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = "$total Total",
@@ -217,7 +217,7 @@ fun DonutLegendItem(
         Text(
             text = "$count ($percent%)",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-            color = Color.White
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }

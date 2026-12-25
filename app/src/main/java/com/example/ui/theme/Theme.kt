@@ -12,20 +12,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = AttendBluePrimary,
+    primary = DarkPalettePrimary,
     onPrimary = Color.White,
     primaryContainer = AttendBlueContainer,
     onPrimaryContainer = Color(0xFFDBEAFE),
-    secondary = AttendBlueSecondary,
+    secondary = DarkPaletteSecondary,
     onSecondary = Color(0xFF0F172A),
-    background = DarkBackground,
-    onBackground = TextPrimary,
-    surface = DarkSurface,
-    onSurface = TextPrimary,
-    surfaceVariant = DarkSurfaceElevated,
-    onSurfaceVariant = TextSecondary,
-    outline = DarkCardBorder,
-    error = StatusAbsent,
+    tertiary = DarkPaletteWarning,
+    onTertiary = Color(0xFF0F172A),
+    background = DarkPaletteBackground,
+    onBackground = Color(0xFFF8FAFC),
+    surface = DarkPaletteSurface,
+    onSurface = Color(0xFFF8FAFC),
+    surfaceVariant = DarkPaletteSurfaceElevated,
+    onSurfaceVariant = Color(0xFF94A3B8),
+    outline = DarkPaletteCardBorder,
+    outlineVariant = DarkPaletteOutlineVariant,
+    error = DarkPaletteError,
     onError = Color.White
 )
 
@@ -34,8 +37,10 @@ private val LightColorScheme = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = Color(0xFFDBEAFE),
     onPrimaryContainer = AttendBlueDark,
-    secondary = AttendBluePrimary,
+    secondary = Color(0xFF1D4ED8),
     onSecondary = Color.White,
+    tertiary = LightPaletteWarning,
+    onTertiary = Color.White,
     background = Color(0xFFF8FAFC),
     onBackground = Color(0xFF0F172A),
     surface = Color(0xFFFFFFFF),
@@ -43,7 +48,8 @@ private val LightColorScheme = lightColorScheme(
     surfaceVariant = Color(0xFFF1F5F9),
     onSurfaceVariant = Color(0xFF475569),
     outline = Color(0xFFCBD5E1),
-    error = StatusAbsent,
+    outlineVariant = Color(0xFFE2E8F0),
+    error = LightPaletteError,
     onError = Color.White
 )
 

@@ -103,7 +103,7 @@ fun OverallAttendanceCard(
                             fontSize = 38.sp,
                             fontWeight = FontWeight.Black
                         ),
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
@@ -111,7 +111,7 @@ fun OverallAttendanceCard(
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold
                         ),
-                        color = if (stats.percentage >= stats.targetPercentage) AttendBlueSecondary else Color(0xFFF87171)
+                        color = if (stats.percentage >= stats.targetPercentage) AttendBlueSecondary else StatusAbsent
                     )
                 }
 
@@ -151,7 +151,7 @@ fun OverallAttendanceCard(
                 CircularProgressIndicator(
                     progress = { 1f },
                     modifier = Modifier.size(96.dp),
-                    color = Color(0x14FFFFFF),
+                    color = MaterialTheme.colorScheme.outlineVariant,
                     strokeWidth = 9.dp,
                     strokeCap = StrokeCap.Round
                 )
@@ -176,7 +176,7 @@ fun OverallAttendanceCard(
                             fontSize = 10.sp,
                             letterSpacing = 0.5.sp
                         ),
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Black
                     )
                 }
@@ -214,7 +214,7 @@ fun StatusPill(
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp
                 ),
-                color = Color.White
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }
