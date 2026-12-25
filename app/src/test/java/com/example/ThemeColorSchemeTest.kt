@@ -21,7 +21,7 @@ import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = RobolectricDeviceQualifiers.Pixel8, sdk = [36])
+@Config(qualifiers = RobolectricDeviceQualifiers.Pixel8, sdk = [35])
 class ThemeColorSchemeTest {
     @get:Rule
     val composeTestRule = createComposeRule()
