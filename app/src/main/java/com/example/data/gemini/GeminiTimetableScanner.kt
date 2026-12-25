@@ -2,7 +2,6 @@ package com.example.data.gemini
 
 import android.graphics.Bitmap
 import android.util.Base64
-import com.example.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -10,8 +9,10 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 data class ScannedClassItem(
@@ -27,11 +28,42 @@ data class ScannedClassItem(
 
 object GeminiTimetableScanner {
 
+    private const val MODEL_NAME = "gemini-3.6-flash"
+
     private val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(60, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)
         .writeTimeout(60, TimeUnit.SECONDS)
         .build()
+
+    internal fun apiErrorMessage(httpCode: Int, responseBody: String): String {
+        val apiError = try {
+            JSONObject(responseBody).optJSONObject("error")
+        } catch (_: JSONException) {
+            null
+        }
+        val status = apiError?.optString("status").orEmpty()
+        val message = apiError?.optString("message").orEmpty()
+        val errorDetails = "$status $message".lowercase()
+        val isQuotaError = httpCode == 429 ||
+            status == "RESOURCE_EXHAUSTED" ||
+            (httpCode == 403 && listOf("quota", "rate limit", "limit: 0").any(errorDetails::contains))
+
+        return when {
+            isQuotaError ->
+                "Gemini quota is exhausted for this API key or model. Check the key's AI Studio quota and billing status, then retry after the quota resets."
+            httpCode == 401 || httpCode == 403 ->
+                "Gemini rejected the API key or its permissions. Check the key in AttendLock Settings and ensure the Gemini API is enabled."
+            httpCode == 404 ->
+                "The configured Gemini model or API endpoint was not found. Check model availability and try again."
+            httpCode == 408 || httpCode >= 500 ->
+                "Gemini is temporarily unavailable (HTTP $httpCode). Check your connection and try again later."
+            httpCode == 400 ->
+                "Gemini could not process this image request. Try a clearer timetable image."
+            else ->
+                "Gemini request failed (HTTP $httpCode). Please try again."
+        }
+    }
 
     private fun Bitmap.toBase64(): String {
         val outputStream = ByteArrayOutputStream()
@@ -53,14 +85,13 @@ object GeminiTimetableScanner {
         try {
             val apiKey = when {
                 !userCustomApiKey.isNullOrBlank() -> userCustomApiKey.trim()
-                BuildConfig.GEMINI_API_KEY.isNotBlank() && BuildConfig.GEMINI_API_KEY != "MY_GEMINI_API_KEY" -> BuildConfig.GEMINI_API_KEY
                 else -> ""
             }
 
             if (apiKey.isBlank()) {
                 return@withContext Result.failure(
                     IllegalStateException(
-                        "Gemini API key is not configured. Please add your API key in Settings > Timetable OCR & Gemini API Key or in AI Studio Secrets."
+                        "Gemini API key is not configured. Please add your API key in Settings > Timetable OCR & Gemini API Key."
                     )
                 )
             }
@@ -113,24 +144,22 @@ object GeminiTimetableScanner {
             val requestBody = requestJson.toString()
                 .toRequestBody("application/json; charset=utf-8".toMediaType())
 
-            val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=$apiKey"
+            val url = "https://generativelanguage.googleapis.com/v1beta/models/$MODEL_NAME:generateContent"
 
             val request = Request.Builder()
                 .url(url)
+                .header("x-goog-api-key", apiKey)
                 .post(requestBody)
                 .build()
 
-            val response = okHttpClient.newCall(request).execute()
-            val responseBody = response.body?.string() ?: ""
+            val (responseCode, responseBody) = okHttpClient.newCall(request).execute().use { response ->
+                response.code to response.body?.string().orEmpty()
+            }
 
-            if (!response.isSuccessful) {
-                val errorMsg = try {
-                    val errorObj = JSONObject(responseBody).optJSONObject("error")
-                    errorObj?.optString("message") ?: "HTTP error ${response.code}"
-                } catch (e: Exception) {
-                    "HTTP error ${response.code}: $responseBody"
-                }
-                return@withContext Result.failure(Exception("Gemini API Error: $errorMsg"))
+            if (responseCode !in 200..299) {
+                return@withContext Result.failure(
+                    IllegalStateException(apiErrorMessage(responseCode, responseBody))
+                )
             }
 
             val responseJson = JSONObject(responseBody)
@@ -180,6 +209,13 @@ object GeminiTimetableScanner {
             }
 
             Result.success(items)
+        } catch (e: IOException) {
+            Result.failure(
+                IllegalStateException(
+                    "Could not connect to Gemini. Check your internet connection and try again.",
+                    e
+                )
+            )
         } catch (e: Exception) {
             Result.failure(e)
         }
