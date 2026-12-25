@@ -31,15 +31,16 @@ class ThemeColorSchemeTest {
         var colors: List<Color>? = null
         composeTestRule.setContent {
             MyApplicationTheme(darkTheme = false) {
+                val resolvedColors = listOf(
+                    DarkBackground,
+                    DarkSurface,
+                    TextPrimary,
+                    AttendBluePrimary,
+                    StatusPresent,
+                    StatusAbsent
+                )
                 SideEffect {
-                    colors = listOf(
-                        DarkBackground,
-                        DarkSurface,
-                        TextPrimary,
-                        AttendBluePrimary,
-                        StatusPresent,
-                        StatusAbsent
-                    )
+                    colors = resolvedColors
                 }
             }
         }
@@ -64,15 +65,16 @@ class ThemeColorSchemeTest {
         var colors: List<Color>? = null
         composeTestRule.setContent {
             MyApplicationTheme(darkTheme = true) {
+                val resolvedColors = listOf(
+                    DarkBackground,
+                    DarkSurface,
+                    TextPrimary,
+                    AttendBluePrimary,
+                    StatusPresent,
+                    StatusAbsent
+                )
                 SideEffect {
-                    colors = listOf(
-                        DarkBackground,
-                        DarkSurface,
-                        TextPrimary,
-                        AttendBluePrimary,
-                        StatusPresent,
-                        StatusAbsent
-                    )
+                    colors = resolvedColors
                 }
             }
         }
