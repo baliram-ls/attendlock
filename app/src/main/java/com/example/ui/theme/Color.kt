@@ -14,11 +14,11 @@ internal val LightPaletteError = Color(0xFFB91C1C)
 internal val DarkPaletteWarning = Color(0xFFF59E0B)
 internal val LightPaletteWarning = Color(0xFFB45309)
 
-@Composable
+@get:Composable
 val AttendBluePrimary: Color
     get() = MaterialTheme.colorScheme.primary
 
-@Composable
+@get:Composable
 val AttendBlueSecondary: Color
     get() = MaterialTheme.colorScheme.secondary
 
@@ -31,39 +31,39 @@ internal val DarkPaletteSurfaceElevated = Color(0xFF1A1A1C)
 internal val DarkPaletteCardBorder = Color(0x14FFFFFF)
 internal val DarkPaletteOutlineVariant = Color(0xFF334155)
 
-@Composable
+@get:Composable
 val DarkBackground: Color
     get() = MaterialTheme.colorScheme.background
 
-@Composable
+@get:Composable
 val DarkSurface: Color
     get() = MaterialTheme.colorScheme.surface
 
-@Composable
+@get:Composable
 val DarkSurfaceElevated: Color
     get() = MaterialTheme.colorScheme.surfaceVariant
 
-@Composable
+@get:Composable
 val DarkCardBorder: Color
     get() = MaterialTheme.colorScheme.outline
 
-@Composable
+@get:Composable
 val BottomNavBg: Color
     get() = MaterialTheme.colorScheme.surface
 
-@Composable
+@get:Composable
 val TextPrimary: Color
     get() = MaterialTheme.colorScheme.onSurface
 
-@Composable
+@get:Composable
 val TextSecondary: Color
     get() = MaterialTheme.colorScheme.onSurfaceVariant
 
-@Composable
+@get:Composable
 val TextMuted: Color
     get() = MaterialTheme.colorScheme.onSurfaceVariant
 
-@Composable
+@get:Composable
 val StatusPresent: Color
     get() = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
         DarkPaletteSuccess
@@ -73,19 +73,19 @@ val StatusPresent: Color
 
 val StatusPresentBg = Color(0x2210B981)
 
-@Composable
+@get:Composable
 val StatusAbsent: Color
     get() = MaterialTheme.colorScheme.error
 
 val StatusAbsentBg = Color(0x22EF4444)
 
-@Composable
+@get:Composable
 val StatusBunked: Color
     get() = MaterialTheme.colorScheme.tertiary
 
 val StatusBunkedBg = Color(0x22F59E0B)
 
-@Composable
+@get:Composable
 val StatusCancelled: Color
     get() = MaterialTheme.colorScheme.onSurfaceVariant
 
